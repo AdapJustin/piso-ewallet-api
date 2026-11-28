@@ -1,0 +1,74 @@
+# Phase 1 Specification: E-Wallet API
+
+## Objective
+Build the initial REST API structure for a Spring Boot e-wallet application.
+
+## Scope
+Create controllers and placeholder DTOs only. No business logic, persistence, or integrations.
+
+## DTO
+Create `GenericDto` and use it for all request and response bodies.
+
+```java
+package com.ja.projects.pisoewalletapi.dto;
+
+public class GenericDto {
+}
+```
+
+## Authentication API
+
+| Method | Path | Request | Response |
+|---|---|---|---|
+| POST | `/auth/register` | `GenericDto` | `GenericDto` |
+| POST | `/auth/login` | `GenericDto` | `GenericDto` |
+| POST | `/auth/logout` | `GenericDto` | `GenericDto` |
+| POST | `/auth/password-recovery` | `GenericDto` | `GenericDto` |
+| POST | `/auth/refresh-token` | `GenericDto` | `GenericDto` |
+
+## User API
+
+| Method | Path | Request | Response |
+|---|---|---|---|
+| GET | `/users/{userId}` | — | `GenericDto` |
+| PATCH | `/users/{userId}/settings` | `GenericDto` | `GenericDto` |
+| POST | `/users/{userId}/verify` | `GenericDto` | `GenericDto` |
+| POST | `/users/{userId}/change-pin` | `GenericDto` | `GenericDto` |
+| GET | `/users/{userId}/settings` | — | `GenericDto` |
+
+## Wallet API
+
+| Method | Path | Request | Response |
+|---|---|---|---|
+| GET | `/wallet` | — | `GenericDto` |
+| GET | `/wallet/balance` | — | `GenericDto` |
+| GET | `/wallet/transactions` | — | `GenericDto` |
+| GET | `/wallet/transactions/{transactionId}` | — | `GenericDto` |
+| POST | `/wallet/topups` | `GenericDto` | `GenericDto` |
+| GET | `/wallet/topups/{topupId}` | — | `GenericDto` |
+| GET | `/wallet/topups` | — | `GenericDto` |
+| POST | `/wallet/transfers` | `GenericDto` | `GenericDto` |
+| GET | `/wallet/transfers/{transferId}` | — | `GenericDto` |
+| GET | `/wallet/transfers` | — | `GenericDto` |
+| POST | `/wallet/transfers/{transferId}/cancel` | `GenericDto` | `GenericDto` |
+
+## Controller Structure
+- `AuthController`
+- `UserController`
+- `WalletController`
+
+## Technical Constraints
+- Java 21
+- Spring Boot
+- REST controllers only
+- No services, repositories, entities, validation, or database operations
+- Methods return `new GenericDto()`
+- Controllers are discoverable through Spring component scanning
+- Route names and HTTP methods must match this specification exactly
+
+## Acceptance Criteria
+1. The application starts successfully.
+2. Every listed route exists.
+3. Every POST, PATCH, and GET request returns a successful placeholder response.
+4. Path variables are present in the corresponding controller methods.
+5. No endpoint performs business or persistence operations.
